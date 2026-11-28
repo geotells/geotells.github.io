@@ -1411,6 +1411,24 @@ async function loadVersions() {
   $('minimum').value = v.minimum || '';
   $('versions-updated').textContent = `Last changed ${new Date(v.updated_at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}.`;
   bars($('c-versions-2'), v.versions, (r) => r.version, (r) => r.installs, versionColor);
+  loadIntegrity();
+}
+
+// Play Integrity, only noted (supabase/functions/integrity-check).
+const integrityColor = (r) => ({ 'Play, genuine phone': 'var(--ok)', 'Signed by someone else': 'var(--bad)', 'Not from Play (APK)': 'var(--blue)' })[r.outcome] || 'var(--faint)';
+
+async function loadIntegrity() {
+  try {
+    const g = await call('admin_integrity');
+    bars($('c-integrity'), g.outcomes, (r) => r.outcome, (r) => r.players, integrityColor);
+    const more = [`${num.format(g.players)} phones.`];
+    if (g.unbound) more.push(`${num.format(g.unbound)} tokens not for their player and day.`);
+    if (g.errors.length) more.push(`No answer: ${g.errors.map((e) => `${e.error} (${e.players})`).join(', ')}.`);
+    for (const f of g.foreign) more.push(`Copy signed by ${f.cert} as ${f.package || '?'}: ${f.players}.`);
+    $('integrity-more').textContent = more.join(' ');
+  } catch (e) {
+    $('integrity-more').textContent = e.message;
+  }
 }
 
 $('f-versions').addEventListener('submit', async (ev) => {

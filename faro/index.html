@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-11-15a">
-<script type="module" src="faro.js?v=2026-11-26a"></script>
+<script type="module" src="faro.js?v=2026-11-28a"></script>
 </head>
 <body>
 <main>
@@ -297,6 +297,12 @@
           </form>
         </div>
         <div class="card"><h3>Versions in use</h3><p class="note">Last 30 days, installs that share usage, of GeoTells.</p><div class="chart" id="c-versions-2"></div></div>
+        <div class="card">
+          <h3>Play Integrity (noted only)</h3>
+          <p class="note">Each phone's latest check of the last 30 days (GeoTells ≥ the version that sends it; emulators and local builds left out). Nothing is blocked: this is who a check would leave out.</p>
+          <div class="chart" id="c-integrity"></div>
+          <p class="note" id="integrity-more"></p>
+        </div>
       </div>
     </section>
 
