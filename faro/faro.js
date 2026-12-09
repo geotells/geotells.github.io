@@ -170,6 +170,9 @@ const reload = (load) => load().then(() => say($('panel-error')), panelError);
 
 const STATUSES = [['new', 'New'], ['reviewing', 'Reviewing'], ['fixed', 'Fixed'], ['dismissed', 'Dismissed'], ['all', 'All']];
 const REASONS = { wrongAnswer: 'Wrong answer', badQuestion: 'Bad question', typo: 'Spelling or translation', other: 'Something else' };
+// What the Tests card calls a test install, by app_opens.kind ('local' and an
+// unnumbered phone build are computer builds).
+const TEST_KINDS = { emulator: 'Emulator', robot: 'Google Play robot' };
 let filter = 'new';
 let lastReports = { counts: {}, reports: [] };
 const open = new Set();
@@ -200,6 +203,10 @@ function drawFilter() {
   $('new-count').hidden = !fresh;
   $('new-count').textContent = num.format(fresh);
 }
+
+// Its reason as Faro names it: an idea to improve goes as "other" with
+// details.about "improvement" (app 2.6.2 on).
+const reasonOf = (r) => (r.details?.about === 'improvement' ? 'Improvement' : REASONS[r.reason] || r.reason);
 
 // What a report is about: the question and the country, sample or answer.
 const subject = (d) => d.answer || d.country || d.sample || '';
@@ -247,7 +254,7 @@ function drawGroup(key, reports) {
   node.querySelector('.group-title').textContent = [d.question || 'Unknown question', subject(d)].filter(Boolean).join(' · ');
   const meta = node.querySelector('.group-meta');
   meta.append(pill(reports.length === 1 ? '1 report' : `${reports.length} reports`));
-  for (const reason of new Set(reports.map((r) => r.reason))) meta.append(pill(REASONS[reason] || reason));
+  for (const reason of new Set(reports.map(reasonOf))) meta.append(pill(reason));
   meta.append(pill(first.status, first.status), when(first.received_at));
 
   const body = node.querySelector('.group-body');
@@ -306,7 +313,7 @@ function drawReport(r) {
   box.className = 'report';
   const top = document.createElement('div');
   top.className = 'row';
-  top.append(pill(REASONS[r.reason] || r.reason), pill(r.status, r.status));
+  top.append(pill(reasonOf(r)), pill(r.status, r.status));
   const time = document.createElement('span');
   time.className = 'note';
   time.textContent = `${new Date(r.received_at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })} · ${r.app_version || '?'} · ${r.locale || '?'}`;
@@ -1120,7 +1127,7 @@ function drawStats(s, releases) {
     ['… in English', reach.en],
     ['Reminders, of the installs of the last 30 days', share(reach.reminders, active30)],
   ], '');
-  listRows($('l-tests'), s.tests.map((t) => [`${t.kind === 'emulator' ? 'Emulator' : 'Computer build'} · ${t.version}`, t.installs]),
+  listRows($('l-tests'), s.tests.map((t) => [`${TEST_KINDS[t.kind] || 'Computer build'} · ${t.version}`, t.installs]),
     'No test installs in the last 30 days.');
 }
 
@@ -1300,7 +1307,7 @@ function drawApi(a) {
   const box = $('k-api');
   box.replaceChildren();
   for (const [label, value, sub, warn] of [
-    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${num.format(s.month_left)} left, ${s.days_left} days to go`, s.month_left === 0],
+    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${s.where_used ? `${num.format(s.where_used)} from Where am I? · ` : ''}${num.format(s.month_left)} left, ${s.days_left} days to go`, s.month_left === 0],
     ['Per player today', b.enabled ? num.format(s.allowance) : 'Off', b.enabled ? `about ${num.format(s.active)} players a day · ${b.min_daily} to ${b.max_daily}` : 'scenes turned off', !b.enabled],
     [`${GOOGLE.android.name} today`, `${num.format(on(android, today))} / ${GOOGLE.android.cap}`, `${num.format(inMonth(android))} this month, ${num.format(GOOGLE.android.free)} free`, on(android, today) >= GOOGLE.android.alert],
     [`${GOOGLE.web.name} today`, `${num.format(on(web, today))} / ${GOOGLE.web.cap}`, `${num.format(inMonth(web))} this month`, on(web, today) >= GOOGLE.web.alert],
