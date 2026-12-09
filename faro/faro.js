@@ -628,19 +628,22 @@ function drawScenes(scenes) {
     reset.addEventListener('click', () => viewer._reset?.());
     buttons.append(reset);
     // Moved, turned or zoomed to better it: this view is the one the app
-    // will use (a sign's text keeps its framing: its place in it is measured).
-    if (!close) {
+    // will use. A sign's text is framed in the question's view: the text
+    // inside the veil's window, and the whole view kept centred on it.
+    {
       const keep = document.createElement('button');
       keep.type = 'button';
       keep.textContent = 'Use this view';
       keep.disabled = true;
       viewer._changed = (changed) => { keep.disabled = !changed; keep.textContent = 'Use this view'; };
       keep.addEventListener('click', async () => {
-        const v = viewer._view?.();
+        const v = close ? viewer._textView?.() : viewer._view?.();
         if (!v) return;
         try {
           await call('admin_set_scene_view', { p_id: sc.id, p_pano: v.pano, p_heading: v.heading, p_pitch: v.pitch, p_fov: v.fov });
           Object.assign(sc, v);
+          // Centred now: see textCentred (replace_batch.js does the same).
+          if (close) sc.scene = { ...sc.scene, textAt: [0.5, 0.5, sc.scene.textAt[2], sc.scene.textAt[3]] };
           viewer._kept?.(v);
           keep.disabled = true;
           keep.textContent = 'View saved ✔';
@@ -728,7 +731,8 @@ async function showPanorama(el, sc) {
     const asked = close ? { pov: { heading: close.heading, pitch: close.pitch }, zoom: Math.log2(180 / close.fov) } : whole;
     let shown = asked;
     // Free to move along the road, turn and zoom, to find a better view.
-    const free = !close;
+    const free = true;
+    // A sign's text too: framed in the question's view (see _textView).
     const pano = new gm.StreetViewPanorama(el, {
       pano: sc.pano, pov: asked.pov, zoom: asked.zoom,
       disableDefaultUI: true, clickToGo: free, linksControl: free, zoomControl: free, showRoadLabels: false,
@@ -747,9 +751,32 @@ async function showPanorama(el, sc) {
         fov: round(Math.min(120, 180 / 2 ** pano.getZoom())),
       };
     };
-    el._kept = (v) => { home = v.pano; shown = { pov: { heading: v.heading, pitch: v.pitch }, zoom: Math.log2(180 / v.fov) }; };
+    // The text framed in the question (veil on): the view the app should keep
+    // is centred on it, as much wider as the app's close-up zooms in, so the
+    // close-up comes back exactly as framed (textAt becomes [0.5, 0.5, w, h]).
+    el._textView = () => {
+      if (!close || shown !== asked) return null;
+      const v = el._view(), rad = Math.PI / 180;
+      const closer = Math.min(0.6 / sc.scene.textAt[2], 4);
+      const fov = Math.min(120, (2 * Math.atan(Math.max(1, closer) * Math.tan((v.fov * rad) / 2))) / rad);
+      return { ...v, fov: round(fov) };
+    };
+    el._kept = (v) => {
+      home = v.pano;
+      const kept = { pov: { heading: v.heading, pitch: v.pitch }, zoom: Math.log2(180 / v.fov) };
+      if (!close) shown = kept;
+      else {
+        // The question and the answer, again from the new view.
+        Object.assign(whole, kept);
+        const again = textCloseUp({ ...sc, ...v, scene: { ...sc.scene, textAt: [0.5, 0.5, sc.scene.textAt[2], sc.scene.textAt[3]] } });
+        Object.assign(asked, { pov: { heading: again.heading, pitch: again.pitch }, zoom: Math.log2(180 / again.fov) });
+        shown = asked;
+      }
+    };
     const changed = () => {
       const v = el._view(), z = shown.zoom;
+      // A sign's text is framed in the question only.
+      if (close && shown !== asked) return el._changed?.(false);
       el._changed?.(v.pano !== home || Math.abs(v.heading - shown.pov.heading) > 0.5 || Math.abs(v.pitch - shown.pov.pitch) > 0.5 || Math.abs(pano.getZoom() - z) > 0.05);
     };
     for (const ev of ['pano_changed', 'pov_changed', 'zoom_changed']) pano.addListener(ev, changed);
