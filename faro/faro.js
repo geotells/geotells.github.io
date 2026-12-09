@@ -531,6 +531,41 @@ async function loadScenes() {
   $('scene-count').hidden = !open;
   $('scene-count').textContent = num.format(open);
   drawScenes(data.scenes);
+  drawSceneCheck(await call('admin_scene_check').catch(() => undefined));
+}
+
+// The last weekly check of the app's scenes: the ones Google took away stay
+// here, with a red badge on the tab, until a check finds none. No check for
+// over 8 days means the workflow itself stopped.
+function drawSceneCheck(check) {
+  if (check === undefined) return;
+  const gone = check?.gone ?? [];
+  const stale = !check || Date.now() - new Date(check.checked_at) > 8 * 86400e3;
+  $('scene-gone').hidden = !gone.length && !stale;
+  $('scene-gone').textContent = gone.length ? num.format(gone.length) : '!';
+  $('scene-gone').title = gone.length ? 'Scenes gone from Google' : 'No recent check of the scenes';
+  $('scene-check').hidden = !gone.length && !stale;
+  if (!gone.length && !stale) return;
+  $('scene-check-title').textContent = gone.length
+    ? `${num.format(gone.length)} scene${gone.length === 1 ? '' : 's'} gone from Google`
+    : 'No check of the scenes lately';
+  $('scene-check-note').textContent = check
+    ? `Weekly check ${when(check.checked_at)}, ${num.format(check.scenes)} scenes asked.${stale ? ' The next one is late: is the App scenes workflow running?' : ''}` +
+      (gone.length ? ' The app shows the drawing instead. Replace them with tool/street_scenes/replace_batch.js.' : '')
+    : 'No weekly check has reached Faro yet (App scenes workflow).';
+  $('scene-check-list').replaceChildren(...gone.map((g) => {
+    const li = document.createElement('li');
+    const what = document.createElement('span');
+    what.textContent = `${g.country} · ${g.what || '?'} `;
+    const pano = document.createElement('code');
+    pano.textContent = g.pano;
+    what.append(pano);
+    const since = document.createElement('span');
+    since.className = 'note';
+    since.textContent = `${g.status === 'ZERO_RESULTS' ? 'gone' : g.status}${g.since ? ` · since ${when(g.since)}` : ''}`;
+    li.append(what, since);
+    return li;
+  }));
 }
 
 $('batch').addEventListener('change', () => { sceneBatch = $('batch').value; reload(loadScenes); });

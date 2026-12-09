@@ -59,6 +59,10 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color:
 .tabs button { border: 0; border-radius: 0; background: none; color: var(--muted); padding: 10px 14px; border-bottom: 3px solid transparent; white-space: nowrap; }
 .tabs button[aria-selected="true"] { color: var(--text); border-bottom-color: var(--gold); }
 .badge { display: inline-block; min-width: 20px; padding: 0 6px; border-radius: 999px; background: var(--gold); color: #0b1426; font-size: 12px; text-align: center; }
+.badge.bad { background: var(--bad); color: #fff; }
+.card.gone { border-color: var(--bad); }
+.card.gone h3 { color: var(--bad); margin: 0; }
+.card.gone code { font-size: 12px; }
 .tab { display: flex; flex-direction: column; gap: 16px; }
 .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }

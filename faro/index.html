@@ -17,8 +17,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
-<link rel="stylesheet" href="faro.css?v=2026-11-15a">
-<script type="module" src="faro.js?v=2026-12-09a"></script>
+<link rel="stylesheet" href="faro.css?v=2026-12-09b">
+<script type="module" src="faro.js?v=2026-12-09b"></script>
 </head>
 <body>
 <main>
@@ -77,7 +77,7 @@
       <button type="button" role="tab" data-tab="progress">Progress</button>
       <button type="button" role="tab" data-tab="onboarding">Onboarding</button>
       <button type="button" role="tab" data-tab="reports">Reports <span class="badge" id="new-count" hidden></span></button>
-      <button type="button" role="tab" data-tab="scenes">Scenes <span class="badge" id="scene-count" hidden></span></button>
+      <button type="button" role="tab" data-tab="scenes">Scenes <span class="badge" id="scene-count" hidden></span> <span class="badge bad" id="scene-gone" hidden></span></button>
       <button type="button" role="tab" data-tab="crashes">Crashes <span class="badge" id="crash-count" hidden></span></button>
       <button type="button" role="tab" data-tab="api">API</button>
       <button type="button" role="tab" data-tab="versions">Versions</button>
@@ -107,6 +107,12 @@
 
     <!-- Scenes waiting for approval -->
     <section id="t-scenes" class="tab" hidden>
+      <!-- The weekly check of the app's scenes (app_scenes.yml): the ones Google took away. -->
+      <div class="card gone" id="scene-check" hidden>
+        <h3 id="scene-check-title"></h3>
+        <p class="note" id="scene-check-note"></p>
+        <ul class="list" id="scene-check-list"></ul>
+      </div>
       <div class="bar">
         <select id="batch" aria-label="Batch"></select>
         <span class="when" id="scene-progress"></span>
