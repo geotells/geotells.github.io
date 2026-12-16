@@ -1172,6 +1172,7 @@ function drawStats(s, releases) {
   const where = { ask: 'Asked after a level or streak', result: 'Under a lesson result', home: 'Home card', settings: 'Settings', welcome: 'Welcome tour', photo: 'Photo at the top of home' };
   listRows($('l-gifts'), acc.gifts.map((g) => [where[g.from] ?? 'Before it was counted', g.n]), 'No gifts yet.');
 
+  drawLanguages(s.languages ?? { rows: [], unknown: 0 });
   drawLearning(s);
   drawHabits(s);
   drawDownloads(s, releases);
@@ -1200,6 +1201,40 @@ function drawStats(s, releases) {
   ], '');
   listRows($('l-tests'), s.tests.map((t) => [`${TEST_KINDS[t.kind] || 'Computer build'} · ${t.version}`, t.installs]),
     'No test installs in the last 30 days.');
+}
+
+// GeoTells installs of the last 30 days by the languages their latest open
+// said (faro_languages): one row per app language, device language and
+// second device language. The app's languages are those of LANG_NAMES.
+const languageName = (() => {
+  const names = new Intl.DisplayNames(['en'], { type: 'language' });
+  return (tag) => { try { return names.of(tag); } catch { return tag; } };
+})();
+const baseLang = (tag) => tag.split('-')[0].toLowerCase();
+
+function drawLanguages(l) {
+  const counted = total(l.rows, 'n');
+  $('lang-note').textContent = `GeoTells installs that played in the last 30 days, test installs left out: ${num.format(counted)} counted`
+    + (l.unknown ? `, ${num.format(l.unknown)} more on versions that don't send their languages yet.` : '.');
+  const sum = (key) => {
+    const m = new Map();
+    for (const r of l.rows) if (key(r)) m.set(key(r), (m.get(key(r)) ?? 0) + r.n);
+    return [...m].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  };
+  bars($('c-app-lang'), sum((r) => r.app).map(([lang, n]) => ({ lang, n })), (r) => LANG_NAMES[r.lang] ?? r.lang, (r) => r.n,
+    () => 'var(--gold)', (r) => `${num.format(r.n)} · ${share(r.n, counted)}`);
+
+  const appIn = (os) => sum((r) => (r.os === os ? r.app : null)).map(([lang, n]) => `${lang} ${n}`).join(', ');
+  tableRows($('t-os-lang'), sum((r) => r.os).map(([os, n]) => [[`${languageName(os)} · ${os}`, '', os], [num.format(n), 'n'], [appIn(os)]]),
+    'Nothing yet.', 3);
+
+  const offered = (tag) => tag && baseLang(tag) in LANG_NAMES;
+  const first = new Map(sum((r) => (r.os && !offered(r.os) ? baseLang(r.os) : null)));
+  const second = new Map(sum((r) => (r.os2 && !offered(r.os2) ? baseLang(r.os2) : null)));
+  const missing = [...new Set([...first.keys(), ...second.keys()])]
+    .sort((a, b) => (first.get(b) ?? 0) - (first.get(a) ?? 0) || (second.get(b) ?? 0) - (second.get(a) ?? 0));
+  tableRows($('t-missing-lang'), missing.map((lang) => [[languageName(lang), '', lang], [num.format(first.get(lang) ?? 0), 'n'],
+    [num.format(second.get(lang) ?? 0), 'n']]), 'Every player has a language the app has.', 3);
 }
 
 function drawLearning(s) {

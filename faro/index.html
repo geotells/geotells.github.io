@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-16a"></script>
+<script type="module" src="faro.js?v=2026-12-17a"></script>
 </head>
 <body>
 <main>
@@ -152,6 +152,16 @@
         <div class="card"><h3>Players with a Google account</h3><p class="note">GeoTells only. Admins and test installs left out. Active: installs that counted a day played in the last 30 days.</p><ul class="list" id="l-accounts"></ul></div>
         <div class="card"><h3>New accounts per day</h3><p class="note">The day the Google account was linked, last 30 days.</p><div class="chart" id="c-accounts"></div></div>
         <div class="card"><h3>Gifts for signing in, by where</h3><p class="note">Asked after a level or a streak, under a lesson's result, on home, in Settings, in the welcome tour.</p><ul class="list" id="l-gifts"></ul></div>
+      </div>
+
+      <h2>Languages</h2>
+      <p class="note" id="lang-note"></p>
+      <div class="grid">
+        <div class="card"><h3>Language the app is shown in</h3><p class="note">Chosen in Settings, else the first of the device's languages the app has.</p><div class="chart" id="c-app-lang"></div></div>
+        <div class="card"><h3>Device language</h3><p class="note">The device's first language and region, and the language those players see the app in.</p>
+          <div class="scroll"><table><thead><tr><th>Device</th><th class="n">Installs</th><th>App in</th></tr></thead><tbody id="t-os-lang"></tbody></table></div></div>
+        <div class="card"><h3>Languages the app doesn't have</h3><p class="note">Installs whose device has them as its first language, or as its second.</p>
+          <div class="scroll"><table><thead><tr><th>Language</th><th class="n">First</th><th class="n">Second</th></tr></thead><tbody id="t-missing-lang"></tbody></table></div></div>
       </div>
 
       <h2>Learning</h2>
