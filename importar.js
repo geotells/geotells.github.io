@@ -3,7 +3,7 @@
 // (geotells://import?code=..., which GeoTells takes as if typed). Runs
 // after lang.js. The code never leaves the browser.
 (function () {
-  var es = document.documentElement.lang === 'es';
+  var lang = document.documentElement.lang.slice(0, 2);
   // As the app reads it (normalizeTransferCode): twelve characters of the
   // code's own, dashes and spaces aside.
   var alphabet = /^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{12}$/;
@@ -24,7 +24,7 @@
   var label = copy.textContent;
   copy.addEventListener('click', function () {
     var done = function () {
-      copy.textContent = es ? copy.getAttribute('data-es-done') : 'Copied';
+      copy.textContent = lang === 'en' ? 'Copied' : copy.getAttribute('data-' + lang + '-done');
       setTimeout(function () { copy.textContent = label; }, 2000);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {

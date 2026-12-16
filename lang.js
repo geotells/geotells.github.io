@@ -1,10 +1,11 @@
-// Spanish for Spanish-speaking phones, English for everyone else.
+// Spanish for Spanish-speaking phones, Portuguese for Portuguese-speaking
+// ones, English for everyone else.
 (function () {
-  var es = (navigator.language || '').toLowerCase().indexOf('es') === 0;
-  if (!es) return;
-  document.documentElement.lang = 'es';
-  document.querySelectorAll('[data-es]').forEach(function (el) {
+  var language = (navigator.language || '').toLowerCase().slice(0, 2);
+  if (language !== 'es' && language !== 'pt') return;
+  document.documentElement.lang = language === 'pt' ? 'pt-BR' : 'es';
+  document.querySelectorAll('[data-' + language + ']').forEach(function (el) {
     // Our own text, with <b> for the words to look for on screen.
-    el.innerHTML = el.getAttribute('data-es');
+    el.innerHTML = el.getAttribute('data-' + language);
   });
 })();

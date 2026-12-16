@@ -3,14 +3,15 @@
 // the daily challenge or word from the link, and the version, date and size of the
 // APK on offer. Runs after lang.js.
 (function () {
-  var es = document.documentElement.lang === 'es';
+  var lang = document.documentElement.lang.slice(0, 2);
+  var es = lang === 'es', pt = lang === 'pt';
 
   document.querySelectorAll('#shots img').forEach(function (img) {
-    var name = 'shots/' + (es ? 'es-' : 'en-');
+    var name = 'shots/' + (es ? 'es-' : pt ? 'pt-' : 'en-');
     var n = img.getAttribute('data-n') + '.jpg';
     img.previousElementSibling.srcset = name + 'light-' + n;
     img.src = name + 'dark-' + n;
-    if (es) img.alt = img.getAttribute('data-es-alt');
+    if (es || pt) img.alt = img.getAttribute('data-' + lang + '-alt');
   });
 
   // "/d?7" or "/w?7", or "?n=7" from the old /daily/ links: which challenge
@@ -18,7 +19,7 @@
   var label = document.getElementById('label');
   if (label) {
     var n = new URLSearchParams(location.search).get('n') || location.search.slice(1);
-    if (/^\d+$/.test(n)) label.textContent += (es ? ' n.º ' : ' #') + n;
+    if (/^\d+$/.test(n)) label.textContent += (es ? ' n.º ' : pt ? ' nº ' : ' #') + n;
   }
 
   // The release the download button gives. Left as written in the page if
@@ -27,8 +28,8 @@
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (release) {
       var version = (release.name || '').replace(/^GeoTells\s*/, '');
-      var date = new Date(release.published_at).toLocaleDateString(es ? 'es-ES' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      document.getElementById('release').textContent = (es ? 'Versión ' : 'Version ') + version + ' · ' + date;
+      var date = new Date(release.published_at).toLocaleDateString(es ? 'es-ES' : pt ? 'pt-BR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('release').textContent = (es ? 'Versión ' : pt ? 'Versão ' : 'Version ') + version + ' · ' + date;
       var apk = (release.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
       if (apk) document.getElementById('size').textContent = Math.round(apk.size / 1048576) + ' MB';
     })
