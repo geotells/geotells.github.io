@@ -792,6 +792,10 @@ async function showPanorama(el, sc) {
 $('reload-stats').addEventListener('click', () => reload(loadStats));
 
 const inApp = (r) => r.app === 'geotells';
+
+// The app's languages for Faro's counts, in this order; any other by its code.
+const LANG_NAMES = { es: 'Spanish', en: 'English', pt: 'Portuguese' };
+const langOrder = (l) => { const i = Object.keys(LANG_NAMES).indexOf(l); return i < 0 ? 99 : i; };
 const isGeoTells = (v) => !v.startsWith('1.');
 
 // The lessons in the order they open, with what opens them (LessonUnlock in
@@ -1180,13 +1184,18 @@ function drawStats(s, releases) {
     ['Days to close one (median)', r.days_to_close == null ? '—' : Number(r.days_to_close).toFixed(1)],
   ], '');
   columns($('c-reports'), r.weeks, (x) => shortDay(x.week), [{ key: 'received', color: () => 'var(--blue)' }]);
-  const reach = merged(s.reach, () => 'all', ['push', 'reminders', 'es', 'en'])[0] ?? { push: 0, reminders: 0, es: 0, en: 0 };
+  // One lang_<code> count per language the reminders are in (faro_reach).
+  const reach = { push: 0, reminders: 0 };
+  for (const row of s.reach.filter(inApp)) {
+    for (const [k, v] of Object.entries(row)) if (k !== 'app') reach[k] = (reach[k] ?? 0) + v;
+  }
+  const langs = Object.keys(reach).filter((k) => k.startsWith('lang_')).map((k) => k.slice(5))
+    .sort((a, b) => langOrder(a) - langOrder(b) || a.localeCompare(b));
   const active30 = total(w, 'active_30');
   listRows($('l-counts'), [
     ['Phones with push notifications', reach.push],
     ['With reminders', reach.reminders],
-    ['… in Spanish', reach.es],
-    ['… in English', reach.en],
+    ...langs.map((l) => [`… in ${LANG_NAMES[l] ?? l}`, reach[`lang_${l}`]]),
     ['Reminders, of the installs of the last 30 days', share(reach.reminders, active30)],
   ], '');
   listRows($('l-tests'), s.tests.map((t) => [`${TEST_KINDS[t.kind] || 'Computer build'} · ${t.version}`, t.installs]),
