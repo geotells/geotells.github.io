@@ -28,9 +28,10 @@
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (release) {
       var version = (release.name || '').replace(/^GeoTells\s*/, '');
-      var date = new Date(release.published_at).toLocaleDateString(es ? 'es-ES' : pt ? 'pt-BR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-      document.getElementById('release').textContent = (es ? 'Versión ' : pt ? 'Versão ' : 'Version ') + version + ' · ' + date;
       var apk = (release.assets || []).filter(function (a) { return /\.apk$/.test(a.name); })[0];
+      // The release is reused for each version: its APK says when it came out.
+      var date = new Date(apk ? apk.updated_at : release.published_at).toLocaleDateString(es ? 'es-ES' : pt ? 'pt-BR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+      document.getElementById('release').textContent = (es ? 'Versión ' : pt ? 'Versão ' : 'Version ') + version + ' · ' + date;
       if (apk) document.getElementById('size').textContent = Math.round(apk.size / 1048576) + ' MB';
     })
     .catch(function () {});

@@ -98,7 +98,7 @@ h1, h2, h3 { line-height: 1.2; }
   display: block;
   height: 400px;
   width: auto;
-  aspect-ratio: 540 / 1115;
+  aspect-ratio: 540 / 960;
   border-radius: 14px;
   border: 1px solid var(--line);
   background: var(--card);
@@ -186,4 +186,3 @@ a { color: var(--gold); }
 .steps > li { margin-bottom: 22px; }
 .steps > li > b { display: block; margin-bottom: 10px; color: var(--text); font-size: 17px; }
 .install.secondary { background: transparent; color: var(--gold); border: 2px solid var(--gold); }
-.from { background: var(--card); border-radius: 16px; padding: 14px 18px; }
