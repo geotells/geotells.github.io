@@ -1172,7 +1172,7 @@ function drawStats(s, releases) {
   const where = { ask: 'Asked after a level or streak', result: 'Under a lesson result', home: 'Home card', settings: 'Settings', welcome: 'Welcome tour', photo: 'Photo at the top of home' };
   listRows($('l-gifts'), acc.gifts.map((g) => [where[g.from] ?? 'Before it was counted', g.n]), 'No gifts yet.');
 
-  drawLanguages(s.languages ?? { rows: [], unknown: 0 });
+  drawLanguages(s.languages ?? { rows: [], unknown: 0, votes: [] });
   drawLearning(s);
   drawHabits(s);
   drawDownloads(s, releases);
@@ -1231,10 +1231,13 @@ function drawLanguages(l) {
   const offered = (tag) => tag && baseLang(tag) in LANG_NAMES;
   const first = new Map(sum((r) => (r.os && !offered(r.os) ? baseLang(r.os) : null)));
   const second = new Map(sum((r) => (r.os2 && !offered(r.os2) ? baseLang(r.os2) : null)));
-  const missing = [...new Set([...first.keys(), ...second.keys()])]
-    .sort((a, b) => (first.get(b) ?? 0) - (first.get(a) ?? 0) || (second.get(b) ?? 0) - (second.get(a) ?? 0));
-  tableRows($('t-missing-lang'), missing.map((lang) => [[languageName(lang), '', lang], [num.format(first.get(lang) ?? 0), 'n'],
-    [num.format(second.get(lang) ?? 0), 'n']]), 'Every player has a language the app has.', 3);
+  // Votes from Settings ("Would you like GeoTells in français?"), all time.
+  const votes = new Map((l.votes ?? []).map((v) => [v.lang, v.n]));
+  const missing = [...new Set([...first.keys(), ...second.keys(), ...votes.keys()])]
+    .sort((a, b) => (votes.get(b) ?? 0) - (votes.get(a) ?? 0) || (first.get(b) ?? 0) - (first.get(a) ?? 0)
+      || (second.get(b) ?? 0) - (second.get(a) ?? 0));
+  tableRows($('t-missing-lang'), missing.map((lang) => [[languageName(lang), '', lang], [num.format(votes.get(lang) ?? 0), 'n'],
+    [num.format(first.get(lang) ?? 0), 'n'], [num.format(second.get(lang) ?? 0), 'n']]), 'Every player has a language the app has.', 4);
 }
 
 function drawLearning(s) {

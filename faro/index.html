@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-17a"></script>
+<script type="module" src="faro.js?v=2026-12-18a"></script>
 </head>
 <body>
 <main>
@@ -160,8 +160,8 @@
         <div class="card"><h3>Language the app is shown in</h3><p class="note">Chosen in Settings, else the first of the device's languages the app has.</p><div class="chart" id="c-app-lang"></div></div>
         <div class="card"><h3>Device language</h3><p class="note">The device's first language and region, and the language those players see the app in.</p>
           <div class="scroll"><table><thead><tr><th>Device</th><th class="n">Installs</th><th>App in</th></tr></thead><tbody id="t-os-lang"></tbody></table></div></div>
-        <div class="card"><h3>Languages the app doesn't have</h3><p class="note">Installs whose device has them as its first language, or as its second.</p>
-          <div class="scroll"><table><thead><tr><th>Language</th><th class="n">First</th><th class="n">Second</th></tr></thead><tbody id="t-missing-lang"></tbody></table></div></div>
+        <div class="card"><h3>Languages the app doesn't have</h3><p class="note">Votes: players who asked for it in Settings (device in that language first), all time. First, second: installs whose device has it as its first language, or as its second.</p>
+          <div class="scroll"><table><thead><tr><th>Language</th><th class="n">Votes</th><th class="n">First</th><th class="n">Second</th></tr></thead><tbody id="t-missing-lang"></tbody></table></div></div>
       </div>
 
       <h2>Learning</h2>
