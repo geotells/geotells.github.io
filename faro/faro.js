@@ -1397,6 +1397,9 @@ window.addEventListener('resize', () => {
 async function loadApi() {
   $('api-when').textContent = 'Loading…';
   const a = lastApi = await call('admin_api_usage', { p_days: apiDays });
+  // These come with the time, "2026-12-22T00:00:00+00:00": the rest of the
+  // tab goes by the date alone.
+  for (const r of a.scenes) r.day = r.day.slice(0, 10);
   drawApi(a);
   // Again once the tab is laid out, so the charts know their width (not
   // before the page is in sight).
