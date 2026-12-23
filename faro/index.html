@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-23c"></script>
+<script type="module" src="faro.js?v=2026-12-23d"></script>
 </head>
 <body>
 <main>
@@ -220,6 +220,8 @@
       <div class="grid">
         <div class="card wide"><h3>Lessons</h3><p class="note">Each lesson level by its own key (phone_family is Phone codes' zones and families). Moving on: games that mastered something new. Dry run: the longest run of games mastering nothing, per player. First: games until the first thing mastered. Reviews: the "these are giving you trouble" cards before a stuck lesson; worked = that game then mastered something or got 60 % right.</p>
           <div class="scroll"><table><thead><tr><th>Lesson</th><th class="n">Players</th><th class="n">Games</th><th class="n">Right</th><th class="n">Moving on</th><th class="n">Stuck now</th><th class="n">Dry run</th><th class="n">First</th><th class="n">Reviews</th></tr></thead><tbody id="t-lesson-progress"></tbody></table></div></div>
+        <div class="card wide"><h3>Locked lessons tapped</h3><p class="note">The tastes: which lessons players tap on home before they open. Share: of the players who tapped any. Came back: players who tapped it on more than one day. A lesson that opens early is locked for fewer players and for less time, so compare it with those at levels near it.</p>
+          <div class="scroll"><table><thead><tr><th>Lesson</th><th class="n">Opens at</th><th class="n">Players</th><th class="n">Share</th><th class="n">Taps</th><th class="n">Came back</th></tr></thead><tbody id="t-tastes"></tbody></table></div></div>
         <div class="card wide"><h3>Players stuck now</h3><p class="note">Their last games in a lesson mastered nothing new. Player: the first 8 characters of the install's id, as in the lesson logs.</p>
           <div class="scroll"><table><thead><tr><th>Player</th><th>Lesson</th><th class="n">Games</th><th class="n">Right</th><th class="n">Mastered</th><th>Version</th><th>Last</th></tr></thead><tbody id="t-stuck"></tbody></table></div></div>
       </div>

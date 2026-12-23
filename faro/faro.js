@@ -821,6 +821,10 @@ const LESSONS = [
 ];
 const lessonOrder = (key) => { const i = LESSONS.findIndex(([k]) => k === key); return i < 0 ? LESSONS.length : i; };
 const lessonName = (key) => LESSONS.find(([k]) => k === key)?.[1] ?? key;
+// Home's lessons (lessonKey in the app), where one holds several levels or
+// is not above.
+const HOME_LESSONS = { alphabets: 'Alphabets', biome: 'Biomes', city: 'Road signs', rivers: 'Inland waters',
+  phone: 'Phone codes', regions: 'Regions', bollards: 'Bollards', islands: 'Isolated regions', google_car: 'Google car' };
 
 // A subject as a person reads it: a country's name for its code, words for
 // the rest ("yellowEu" as "yellow eu").
@@ -893,9 +897,21 @@ for (const chip of document.querySelectorAll('#progress-days .chip')) {
 
 async function loadProgress() {
   $('progress-when').textContent = 'Loading…';
-  const p = await call('admin_progression', { p_days: progressDays });
+  const [p, tastes] = await Promise.all([
+    call('admin_progression', { p_days: progressDays }), call('admin_tastes', { p_days: progressDays })]);
   drawProgress(p);
+  drawTastes(tastes);
   $('progress-when').textContent = `Last ${p.days} days · ${new Date().toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit' })}`;
+}
+
+// What admin_tastes gives (supabase/migrations/20261223200000_taste_opens.sql):
+// the locked lessons tapped on home, by how many players.
+function drawTastes(t) {
+  tableRows($('t-tastes'), t.lessons.map((l) => [
+    [HOME_LESSONS[l.lesson] ?? lessonName(l.lesson), '', l.lesson], [l.opens_at == null ? '—' : `L${l.opens_at}`, 'n'],
+    [num.format(l.players), 'n'], [share(l.players, t.players), 'n', `of ${t.players} players who tapped a locked lesson`],
+    [num.format(l.opens), 'n'], [num.format(l.came_back), 'n'],
+  ]), 'No locked lesson tapped yet.', 6);
 }
 
 function drawProgress(p) {
