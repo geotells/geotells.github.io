@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-23a"></script>
+<script type="module" src="faro.js?v=2026-12-23b"></script>
 </head>
 <body>
 <main>
@@ -265,6 +265,10 @@
         <div class="card wide"><h3>Scenes given by the server, per day</h3><p class="note">What apps asked for and got, a few at a time; a scene given is not always opened.</p>
           <div class="legend"><span><i class="sw gold"></i>Scenes given</span></div>
           <div class="chart" id="c-api-scenes"></div></div>
+        <div class="card wide"><h3>How the scenes are shared out, per day</h3><p class="note">The most the server would give that day, what it gave and what Google counted as opened. Ran out: players who asked once the day's scenes were gone; got none: those who had none at all that day, or no ¿Dónde estoy? place. Kept every hour since 23 Dec 2026.</p>
+          <div class="legend"><span><i class="sw" style="background:var(--line)"></i>Day's limit</span><span><i class="sw gold"></i>Given</span><span><i class="sw" style="background:var(--blue)"></i>Opened (Google)</span></div>
+          <div class="chart" id="c-api-log"></div>
+          <div class="scroll"><table><thead><tr><th>Day</th><th class="n">Limit</th><th class="n">Given</th><th class="n">Opened</th><th class="n">Players</th><th class="n">Each up to</th><th class="n">Ran out</th><th class="n">Got none</th><th class="n">For Saturdays</th><th class="n">Google cap</th></tr></thead><tbody id="t-api-log"></tbody></table></div></div>
         <div class="card"><h3>Google APIs this month</h3><p class="note">Every API of the project, requests since the 1st.</p><ul class="list" id="l-api-month"></ul></div>
         <div class="card"><h3>Caps and alerts in Google Cloud</h3><p class="note">Set in the Google Cloud project, not here. Past a cap Google answers no more that day: the app shows its drawings, Faro's Scenes tab its error.</p><ul class="list" id="l-api-caps"></ul></div>
         <div class="card">

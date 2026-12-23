@@ -1405,6 +1405,43 @@ async function loadApi() {
   $('api-when').textContent = `Last ${a.days} days · ${google}`;
 }
 
+// The day's limit, and in front of it what was given and what Google counted.
+function drawSceneLog(rows, today) {
+  const box = $('c-api-log'), table = $('t-api-log');
+  table.replaceChildren();
+  if (!rows.length) return empty(box, 'Nothing kept yet.');
+  box.replaceChildren();
+  const W = Math.max(280, box.clientWidth), H = 200, top = 20, bottom = 26;
+  const svg = el('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'font-family': 'Overpass, sans-serif' });
+  box.appendChild(svg);
+  const most = (r) => Math.max(r.day_limit ?? 0, r.given, r.opened ?? 0);
+  const max = Math.max(1, ...rows.map(most));
+  const y = (v) => H - bottom - (v / max) * (H - top - bottom);
+  const step = W / rows.length, bw = Math.min(44, step * 0.7);
+  svg.appendChild(el('line', { x1: 0, x2: W, y1: H - bottom, y2: H - bottom, stroke: 'var(--line)' }));
+  const labelEvery = Math.ceil(rows.length / Math.max(1, Math.floor(W / 52)));
+  rows.forEach((r, i) => {
+    const cx = step * i + step / 2;
+    const bar = (v, x, w, fill) => { if (v > 0) svg.appendChild(el('rect', { x, y: y(v), width: w, height: Math.max(1, y(0) - y(v)), rx: 3, fill })); };
+    bar(r.day_limit, cx - bw / 2, bw, 'var(--line)');
+    bar(r.given, cx - bw * 0.36, bw * 0.34, 'var(--gold)');
+    bar(r.opened, cx + bw * 0.02, bw * 0.34, 'var(--blue)');
+    if (rows.length <= 14) svg.appendChild(el('text', { x: cx, y: y(most(r)) - 6, 'text-anchor': 'middle', 'font-size': 12, 'font-weight': 700, fill: 'var(--text)' }, num.format(most(r))));
+    if (i % labelEvery === 0) svg.appendChild(el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }, shortDay(r.day)));
+  });
+  const n = (v) => (v == null ? '–' : num.format(v));
+  const line = (cells) => {
+    const tr = document.createElement('tr');
+    cells.forEach((c, i) => { const td = document.createElement('td'); if (i) td.className = 'n'; td.textContent = c; tr.appendChild(td); });
+    table.appendChild(tr);
+  };
+  for (const r of [...rows].reverse().slice(0, 14)) {
+    line([shortDay(r.day) + (r.day === today ? ' (so far)' : ''), n(r.day_limit), n(r.given), n(r.opened), n(r.players),
+      r.allowance_min === r.allowance ? n(r.allowance) : `${n(r.allowance_min)} to ${n(r.allowance)}`,
+      n(r.refused_day), n(r.refused_empty + r.refused_where), n(r.saturdays_kept), n(r.google_cap_min)]);
+  }
+}
+
 function drawApi(a) {
   const today = new Date().toISOString().slice(0, 10);
   const month = today.slice(0, 8);
@@ -1439,6 +1476,7 @@ function drawApi(a) {
   $('api-android-note').textContent = `Requests Google counted for the Android key (each scene opened, and a few calls around it). Red: ${GOOGLE.android.alert} or more, when Google sends the alert; it stops at ${GOOGLE.android.cap}, or less near the end of the month's free ${num.format(GOOGLE.android.free)}.`;
   if (!a.scenes.some((r) => r.given)) empty($('c-api-scenes'), 'No scenes given yet.');
   else columns($('c-api-scenes'), a.scenes, (r) => shortDay(r.day), [{ key: 'given', color: () => 'var(--gold)' }], { dim: (r) => r.day === today });
+  drawSceneLog(a.log ?? [], today);
   const byService = {};
   for (const g of a.google) if (g.day.startsWith(month)) byService[g.service] = (byService[g.service] ?? 0) + g.requests;
   listRows($('l-api-month'), Object.entries(byService).sort((x, y) => y[1] - x[1]).map(([svc, n]) => [SERVICE_NAMES[svc] ?? svc.replace('.googleapis.com', ''), n]), 'No counts from Google yet.');
