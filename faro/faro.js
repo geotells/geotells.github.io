@@ -1416,7 +1416,9 @@ function drawApi(a) {
   const box = $('k-api');
   box.replaceChildren();
   for (const [label, value, sub, warn] of [
-    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${s.where_used ? `${num.format(s.where_used)} from Where am I? · ` : ''}${num.format(s.month_left)} left, ${s.days_left} days to go`, s.month_left === 0],
+    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${s.where_used ? `${num.format(s.where_used)} from Where am I? · ` : ''}${num.format(s.month_left)} left, ${s.days_left} days to go${s.saturdays_kept ? ` · ${num.format(s.saturdays_kept)} kept for Saturdays` : ''}`, s.month_left === 0],
+    // Only with the day's share (scene_day_pot migration).
+    ...(s.day_limit === undefined ? [] : [['Given today', b.enabled ? `${num.format(s.day_given)} / ${num.format(s.day_limit)}` : 'Off', `about ${Math.round(100 * s.opened_share)}% of those given are opened`, b.enabled && s.day_left === 0]]),
     ['Per player today', b.enabled ? num.format(s.allowance) : 'Off', b.enabled ? `about ${num.format(s.active)} players a day · ${b.min_daily} to ${b.max_daily}` : 'scenes turned off', !b.enabled],
     [`${GOOGLE.android.name} today`, `${num.format(on(android, today))} / ${GOOGLE.android.cap}`, `${num.format(inMonth(android))} this month, ${num.format(GOOGLE.android.free)} free`, on(android, today) >= GOOGLE.android.alert],
     [`${GOOGLE.web.name} today`, `${num.format(on(web, today))} / ${GOOGLE.web.cap}`, `${num.format(inMonth(web))} this month`, on(web, today) >= GOOGLE.web.alert],
@@ -1434,7 +1436,7 @@ function drawApi(a) {
   const overAlert = (r) => (r.requests >= GOOGLE.android.alert ? 'var(--bad)' : 'var(--blue)');
   if (!android.length) empty($('c-api-android'), 'No counts from Google yet.');
   else columns($('c-api-android'), androidDays, (r) => shortDay(r.day), [{ key: 'requests', color: overAlert }], { dim: (r) => r.day === today });
-  $('api-android-note').textContent = `Requests Google counted for the Android key (each scene opened, and a few calls around it). Red: ${GOOGLE.android.alert} or more, when Google sends the alert; it stops at ${GOOGLE.android.cap}.`;
+  $('api-android-note').textContent = `Requests Google counted for the Android key (each scene opened, and a few calls around it). Red: ${GOOGLE.android.alert} or more, when Google sends the alert; it stops at ${GOOGLE.android.cap}, or less near the end of the month's free ${num.format(GOOGLE.android.free)}.`;
   if (!a.scenes.some((r) => r.given)) empty($('c-api-scenes'), 'No scenes given yet.');
   else columns($('c-api-scenes'), a.scenes, (r) => shortDay(r.day), [{ key: 'given', color: () => 'var(--gold)' }], { dim: (r) => r.day === today });
   const byService = {};
