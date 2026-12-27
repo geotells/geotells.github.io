@@ -824,7 +824,8 @@ const lessonName = (key) => LESSONS.find(([k]) => k === key)?.[1] ?? key;
 // Home's lessons (lessonKey in the app), where one holds several levels or
 // is not above.
 const HOME_LESSONS = { alphabets: 'Alphabets', biome: 'Biomes', city: 'Road signs', rivers: 'Inland waters',
-  phone: 'Phone codes', regions: 'Regions', bollards: 'Bollards', islands: 'Isolated regions', google_car: 'Google car' };
+  phone: 'Phone codes', regions: 'Regions', bollards: 'Bollards', islands: 'Isolated regions', google_car: 'Google car',
+  poles: 'Utility poles' };
 
 // A subject as a person reads it: a country's name for its code, words for
 // the rest ("yellowEu" as "yellow eu").
@@ -1373,7 +1374,7 @@ window.addEventListener('resize', () => {
 
 // What admin_api_usage gives (supabase/migrations/20261115190000_api_usage.sql):
 // the scene budget, the scenes given per day, and Google's requests per day
-// and service (copied every 3 hours by .github/workflows/api_usage.yml).
+// and service (copied every 3 hours by .github/workflows/street_view_cap.yml).
 
 // Set in the Google Cloud project (quotas and Monitoring alerts), not on the
 // server: kept here by hand when they change there.
@@ -1449,6 +1450,9 @@ function drawSceneLog(rows, today) {
     if (i % labelEvery === 0) svg.appendChild(el('text', { x: cx, y: H - 8, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }, shortDay(r.day)));
   });
   const n = (v) => (v == null ? '–' : num.format(v));
+  // Only with the share kept for them (scene_newcomers migration).
+  const newcomers = (r) => (r.newcomers_kept == null ? '–'
+    : `${n(r.newcomers_given)} / ${n(r.newcomers_kept)}${r.newcomers_refused ? ` · ${n(r.newcomers_refused)} refused` : ''}`);
   const line = (cells) => {
     const tr = document.createElement('tr');
     cells.forEach((c, i) => { const td = document.createElement('td'); if (i) td.className = 'n'; td.textContent = c; tr.appendChild(td); });
@@ -1457,7 +1461,7 @@ function drawSceneLog(rows, today) {
   for (const r of [...rows].reverse().slice(0, 14)) {
     line([shortDay(r.day) + (r.day === today ? ' (so far)' : ''), n(r.day_limit), n(r.given), n(r.opened), n(r.players),
       r.allowance_min === r.allowance ? n(r.allowance) : `${n(r.allowance_min)} to ${n(r.allowance)}`,
-      n(r.refused_day), n(r.refused_empty + r.refused_where), n(r.saturdays_kept), n(r.google_cap_min)]);
+      n(r.refused_day), n(r.refused_empty + r.refused_where), newcomers(r), n(r.saturdays_kept), n(r.google_cap_min)]);
   }
 }
 
