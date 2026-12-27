@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-27a"></script>
+<script type="module" src="faro.js?v=2026-12-27b"></script>
 </head>
 <body>
 <main>
@@ -241,10 +241,10 @@
         </div>
         <div class="row"><span class="when" id="onboarding-when">Loading…</span><button type="button" id="reload-onboarding">Refresh</button></div>
       </div>
-      <p class="note">From the welcome tour's events (onboarding_events): each time through the tour is one run, followed through the tour, the practice round or the placement test, and the tips on home: those of a first launch, or those opened again from Settings (players who already play). Phones only: emulators and local builds left out.</p>
+      <p class="note">From the welcome tour's events (onboarding_events): each time through the tour is one run, followed through the tour, the practice round or the placement test, the first lesson, and the tips on home: those of a first launch, or those opened again from Settings (players who already play). Phones only: emulators and local builds left out.</p>
       <div class="kpis small" id="k-onboarding"></div>
       <div class="grid">
-        <div class="card wide"><h3>Funnel</h3><p class="note">Runs that reached each step, as a share of those that started.</p><div class="chart" id="c-tour-funnel"></div></div>
+        <div class="card wide"><h3>Funnel</h3><p class="note">Runs that reached each step, as a share of those that started. The first lesson is offered since 2.16.2-beta.720: earlier runs count as not opening it.</p><div class="chart" id="c-tour-funnel"></div></div>
         <div class="card"><h3>Answers</h3><p class="note">How the tour's questions were answered, and on which page Skip was tapped.</p><div class="scroll"><table><thead><tr><th>Question</th><th>Answer</th><th class="n">Runs</th></tr></thead><tbody id="t-onboarding-answers"></tbody></table></div></div>
         <div class="card"><h3>New tours a day</h3><div class="chart" id="c-onboarding-daily"></div></div>
       </div>

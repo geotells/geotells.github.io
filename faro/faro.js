@@ -951,7 +951,7 @@ function drawProgress(p) {
 
 // ---- Onboarding ------------------------------------------------------
 
-// What admin_onboarding gives (supabase/migrations/20261112120000_onboarding_events.sql):
+// What admin_onboarding gives (supabase/migrations/20261227160000_onboarding_first_lesson.sql):
 // the welcome tour's funnel, first launches on phones only.
 
 $('reload-onboarding').addEventListener('click', () => reload(loadOnboarding));
@@ -1002,6 +1002,10 @@ function drawOnboarding(o) {
       : ['First launches', num.format(f.started), `and ${num.format(o.settingsRuns)} tours from Settings`],
     ['Finished the tour', share(f.level + f.straight, f.started), `${num.format(f.skipped)} skipped, ${num.format(f.brought)} brought progress`],
     ['Played the practice', share(f.practice_done, f.started), o.practiceRightAvg == null ? 'none finished yet' : `${o.practiceRightAvg} of 5 right on average`],
+    // Undefined on a server without 20261227160000_onboarding_first_lesson.sql.
+    ...(f.lesson_offers == null ? [] : [['Opened the first lesson', share(f.lesson_opened, f.lesson_offers), f.lesson_offers
+      ? `of ${num.format(f.lesson_offers)} offered it: ${num.format(f.lesson_button)} at the end, ${num.format(f.lesson_card)} from home; ${num.format(f.lesson_later)} said not now, ${num.format(f.offers_played)} played one`
+      : 'nobody new yet since beta 720, which offers it']]),
     ['Came back another day', share(a.came_back, a.players), `${num.format(a.played_lesson)} of ${num.format(a.players)} played a lesson`],
   ]) {
     const k = document.createElement('div');
@@ -1015,7 +1019,9 @@ function drawOnboarding(o) {
     ['Started', f.started], ['Answered Paris', f.guess], ['Page 2', f.page2], ['Got past the stripe', f.stripe],
     ['Page 3', f.page3], ['Answered the sign', f.sign], ['Page 4', f.page4], ['Chose a level', f.level],
     ['Practice started', f.practice], ['Practice finished', f.practice_done], ['Placement started', f.placement],
-    ['Placement finished', f.placement_done], ['Tips on home seen', f.tips_done],
+    ['Placement finished', f.placement_done],
+    ...(f.lesson_offers == null ? [] : [['First lesson opened', f.lesson_opened], ['Played a lesson', f.lesson_played]]),
+    ['Tips on home seen', f.tips_done],
   ];
   if (!f.started) empty($('c-tour-funnel'), 'No tours yet.');
   else bars($('c-tour-funnel'), steps, (s) => s[0], (s) => s[1], () => 'var(--gold)', (s) => `${num.format(s[1])} · ${share(s[1], f.started)}`);
