@@ -1482,7 +1482,7 @@ function drawApi(a) {
   const box = $('k-api');
   box.replaceChildren();
   for (const [label, value, sub, warn] of [
-    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${s.where_used ? `${num.format(s.where_used)} from Where am I? · ` : ''}${num.format(s.month_left)} left, ${s.days_left} days to go${s.saturdays_kept ? ` · ${num.format(s.saturdays_kept)} kept for Saturdays` : ''}`, s.month_left === 0],
+    ['Scenes this month', `${num.format(s.month_used)} / ${num.format(b.monthly_limit)}`, `${s.where_used ? `${num.format(s.where_used)} from Where am I? · ` : ''}${s.web_used ? `${num.format(s.web_used)} from Faro and the review pages · ` : ''}${num.format(s.month_left)} left, ${s.days_left} days to go${s.saturdays_kept ? ` · ${num.format(s.saturdays_kept)} kept for Saturdays` : ''}${s.web_kept ? ` · ${num.format(s.web_kept)} kept for Faro` : ''}`, s.month_left === 0],
     // Only with the day's share (scene_day_pot migration).
     ...(s.day_limit === undefined ? [] : [['Given today', b.enabled ? `${num.format(s.day_given)} / ${num.format(s.day_limit)}` : 'Off', `about ${Math.round(100 * s.opened_share)}% of those given are opened`, b.enabled && s.day_left === 0]]),
     ['Per player today', b.enabled ? num.format(s.allowance) : 'Off', b.enabled ? `about ${num.format(s.active)} players a day · ${b.min_daily} to ${b.max_daily}` : 'scenes turned off', !b.enabled],
