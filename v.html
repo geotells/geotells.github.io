@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GeoTells: Country Duel</title>
+<meta name="description" content="Two countries, one clue: which side? Fifteen cards against the clock, the same for everyone today. Can you beat my score?">
+<meta property="og:title" content="GeoTells: Country Duel">
+<meta property="og:description" content="Two countries, one clue: which side? Fifteen cards against the clock, the same for everyone today. Can you beat my score?">
+<!-- Small and square: WhatsApp shows it as a thumbnail beside the text, not a big banner. -->
+<meta property="og:image" content="https://geotells.com/share.png">
+<meta property="og:image:width" content="192">
+<meta property="og:image:height" content="192">
+<meta name="theme-color" content="#0b1324">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="invite">
+    <p class="eyebrow" id="label" data-es="Duelo de países" data-pt="Duelo de países">Country Duel</p>
+    <h2 data-es="¿A qué lado? ¿Me superas?" data-pt="Para qual lado? Você me supera?">Which side? Can you beat me?</h2>
+    <p data-es="Dos países y una pista: deslízala hacia el suyo. Quince cartas contrarreloj, las mismas para todos hoy. Instala GeoTells y juega el duelo de hoy." data-pt="Dois países e uma pista: deslize-a para o país certo. Quinze cartas contra o relógio, as mesmas para todos hoje. Instale o GeoTells e jogue o duelo de hoje.">Two countries and a clue: swipe it to the right one. Fifteen cards against the clock, the same for everyone today. Install GeoTells and play today’s duel.</p>
+  </section>
+  <header class="app">
+    <img class="logo" src="icon.png" alt="" width="76" height="76">
+    <div>
+      <h1>GeoTells</h1>
+      <p class="by" data-es="Aprende las metas" data-pt="Aprenda as metas">Learn the metas</p>
+    </div>
+  </header>
+  <ul class="facts">
+    <li><b data-es="Gratis" data-pt="Grátis">Free</b><span data-es="precio" data-pt="preço">price</span></li>
+    <li><b id="size">25 MB</b><span data-es="descarga" data-pt="download">download</span></li>
+    <li><b data-es="Sin anuncios" data-pt="Sem anúncios">No ads</b><span data-es="nunca" data-pt="nunca">ever</span></li>
+    <li><b>EN · ES · PT</b><span data-es="idiomas" data-pt="idiomas">languages</span></li>
+  </ul>
+  <a class="install" href="https://github.com/geotells/geotells.github.io/releases/latest/download/GeoTells.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22A11.5 11.5 0 0 0 12 8.2c-1.74 0-3.38.37-4.92.94L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg><span data-es="Descargar para Android" data-pt="Baixar para Android">Download for Android</span></a>
+  <p class="needs" data-es="Android 7.0 o superior · sin crear cuenta" data-pt="Android 7.0 ou superior · sem criar conta">Android 7.0 or later · no account needed</p>
+
+  <!-- store.js picks each image in the page's language; the browser picks
+       the light or dark one, as the phone is set. -->
+  <div class="shots" id="shots" aria-label="Screenshots">
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="1" alt="Home: the daily challenge, the word of the day and the lessons" data-es-alt="Inicio: el reto diario, la palabra del día y las lecciones" data-pt-alt="Início: o desafio diário, a palavra do dia e as lições" width="540" height="960"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="2" alt="A blurred plate, as you see it in the game: which country is it?" data-es-alt="Una matrícula difuminada, como la verás en el juego: ¿de qué país es?" data-pt-alt="Uma placa de carro desfocada, como você vai ver no jogo: de que país é?" width="540" height="960"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="3" alt="Which writing is on the sign?" data-es-alt="¿Qué escritura hay en la señal?" data-pt-alt="Qual escrita está na placa?" width="540" height="960" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="4" alt="Which bollard would you see in Austria?" data-es-alt="¿Qué bolardo verías en Austria?" data-pt-alt="Qual balizador você veria na Áustria?" width="540" height="960" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="5" alt="Which country are these utility poles from? Answered right: the Dominican Republic" data-es-alt="¿De qué país son estos postes? Acertada: República Dominicana" data-pt-alt="De que país são estes postes? Resposta certa: República Dominicana" width="540" height="960" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="6" alt="Find the country on the map" data-es-alt="Encuentra el país en el mapa" data-pt-alt="Encontre o país no mapa" width="540" height="960" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="7" alt="Your result, ready to share" data-es-alt="Tu resultado, listo para compartir" data-pt-alt="Seu resultado, pronto para compartilhar" width="540" height="960" loading="lazy"></picture>
+    <picture><source media="(prefers-color-scheme: light)"><img data-n="8" alt="Which pedestrian crossing sign would you see in Japan?" data-es-alt="¿Qué señal de paso de peatones verías en Japón?" data-pt-alt="Qual placa de faixa de pedestres você veria no Japão?" width="540" height="960" loading="lazy"></picture>
+  </div>
+
+  <section>
+    <h3 data-es="Acerca de esta app" data-pt="Sobre este app">About this app</h3>
+    <p data-es="Cada país deja pistas en sus calles: las letras de un cartel, el color de una matrícula, las líneas pintadas en la carretera, el lado por el que circulan los coches. GeoTells te enseña a leerlas, con lecciones cortas de unos minutos al día." data-pt="Cada país deixa pistas nas suas ruas: as letras de uma placa, a cor de uma placa de carro, as linhas pintadas na estrada, o lado em que os carros circulam. O GeoTells ensina você a ler essas pistas, com lições curtas de poucos minutos por dia.">Every country leaves clues on its streets: the letters on a sign, the color of a license plate, the lines painted on the road, the side cars drive on. GeoTells teaches you to read them, in short lessons of a few minutes a day.</p>
+    <p class="note" data-es="Más de 2.700 pistas y más de 1.100 escenas reales de Street View de 124 países, gratis y sin anuncios." data-pt="Mais de 2.700 pistas e mais de 1.100 cenas reais do Street View de 124 países, grátis e sem anúncios.">2,700+ clues and 1,100+ real Street View scenes from 124 countries, free and with no ads.</p>
+    <ul class="chips">
+      <li data-es="Matrículas" data-pt="Placas de carro">License plates</li>
+      <li data-es="Alfabetos" data-pt="Alfabetos">Alphabets</li>
+      <li data-es="Líneas de carretera" data-pt="Linhas da estrada">Road lines</li>
+      <li data-es="Bolardos" data-pt="Balizadores">Bollards</li>
+      <li data-es="Señales" data-pt="Sinalização">Signs</li>
+      <li data-es="Lado de conducción" data-pt="Mão de direção">Driving side</li>
+      <li data-es="Paisajes" data-pt="Paisagens">Landscapes</li>
+      <li data-es="Cobertura de Street View" data-pt="Cobertura do Street View">Street View coverage</li>
+      <li data-es="Banderas" data-pt="Bandeiras">Flags</li>
+      <li data-es="Capitales" data-pt="Capitais">Capitals</li>
+      <li data-es="Idiomas" data-pt="Idiomas">Languages</li>
+      <li data-es="Dominios web" data-pt="Domínios da web">Web domains</li>
+      <li data-es="Prefijos" data-pt="Códigos telefônicos">Phone codes</li>
+      <li data-es="Costas y ríos" data-pt="Costas e rios">Coasts and rivers</li>
+      <li data-es="Regiones" data-pt="Regiões">Regions</li>
+      <li data-es="Reto diario" data-pt="Desafio diário">Daily challenge</li>
+      <li data-es="Palabra del día" data-pt="Palavra do dia">Word of the day</li>
+      <li data-es="¿Dónde estoy?" data-pt="Onde estou?">Where Am I?</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3 data-es="Novedades" data-pt="Novidades">What’s new</h3>
+    <p class="meta" id="release">Version 2.11.0</p>
+    <ul class="list">
+      <li data-es="GeoTells ya habla portugués de Brasil." data-pt="O GeoTells agora fala português do Brasil.">GeoTells now speaks Brazilian Portuguese.</li>
+      <li data-es="Tu atlas se dora con cada país que aprendes." data-pt="Seu atlas fica dourado a cada país que você aprende.">Your atlas turns gold with every country you learn.</li>
+      <li data-es="Compara tu semana con la anterior y descubre qué países se te resisten más." data-pt="Compare sua semana com a anterior e descubra em quais países você mais tropeça.">Compare your week with the one before and find out which countries give you the most trouble.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h3 data-es="Privacidad" data-pt="Privacidade">Privacy</h3>
+    <ul class="privacy">
+      <li><span aria-hidden="true">👤</span><span data-es="No hace falta cuenta; entrar con Google es opcional y puedes &lt;a href=&quot;delete-account&quot;&gt;borrar tu cuenta&lt;/a&gt; cuando quieras." data-pt="Não precisa de conta; entrar com o Google é opcional e você pode &lt;a href=&quot;delete-account&quot;&gt;excluir sua conta&lt;/a&gt; quando quiser.">No account needed; signing in with Google is optional and you can <a href="delete-account">delete your account</a> at any time.</span></li>
+      <li><span aria-hidden="true">📱</span><span data-es="Tu progreso se guarda en tu dispositivo, con una copia anónima en nuestro servidor para que no se pierda. Puedes desactivarla en Ajustes." data-pt="Seu progresso fica salvo no seu dispositivo, com uma cópia anônima no nosso servidor para não se perder. Você pode desativá-la nas Configurações.">Your progress is saved on your device, with an anonymous copy on our server so it is not lost. You can turn it off in Settings.</span></li>
+      <li><span aria-hidden="true">🚫</span><span data-es="Sin anuncios, sin analíticas de terceros y sin rastreo." data-pt="Sem anúncios, sem análises de terceiros e sem rastreamento.">No ads, no third-party analytics and no tracking.</span></li>
+      <li><span aria-hidden="true">📊</span><span data-es="Una vez al día anota de forma anónima que se abrió la app, para contar jugadores. Puedes desactivarlo en Ajustes." data-pt="Uma vez por dia, registra de forma anônima que o app foi aberto, para contar os jogadores. Você pode desativar isso nas Configurações.">Once a day it anonymously notes that the app was opened, to count players. You can turn it off in Settings.</span></li>
+      <li><span aria-hidden="true">🔔</span><span data-es="Los recordatorios, si los activas, pasan por nuestro servidor: un identificador anónimo, la dirección push de tu dispositivo y cuándo enviarlos." data-pt="Os lembretes, se você ativá-los, passam pelo nosso servidor: um identificador anônimo, o endereço push do seu dispositivo e quando enviá-los.">Reminders, if you turn them on, go through our server: an anonymous identifier, your device’s push address and when to send them.</span></li>
+      <li><span aria-hidden="true">✉️</span><span data-es="Si notificas un error en una pregunta, envía esa pregunta, tu comentario y la versión de la app." data-pt="Se você relatar um erro numa pergunta, o app envia essa pergunta, seu comentário e a versão do app.">When you report an error in a question, it sends that question, your comment and the app’s version.</span></li>
+    </ul>
+    <p class="more"><a href="privacy" data-es="Lee la política de privacidad" data-pt="Leia a política de privacidade">Read the privacy policy</a></p>
+  </section>
+
+  <details id="install">
+    <summary data-es="Cómo instalarla" data-pt="Como instalar">How to install it</summary>
+    <p class="note" data-es="GeoTells aún no está en Google Play, así que Android hace alguna pregunta más la primera vez. Es segura: acepta." data-pt="O GeoTells ainda não está no Google Play, por isso o Android faz algumas perguntas a mais na primeira vez. É seguro: aceite.">GeoTells is not on Google Play yet, so Android asks a few extra questions the first time. It is safe: say yes to them.</p>
+    <ol>
+      <li data-es="Pulsa &lt;b&gt;Descargar para Android&lt;/b&gt;. Si el navegador avisa de que el archivo puede ser dañino, pulsa &lt;b&gt;Descargar de todos modos&lt;/b&gt;." data-pt="Toque em &lt;b&gt;Baixar para Android&lt;/b&gt;. Se o navegador avisar que o arquivo pode ser perigoso, toque em &lt;b&gt;Baixar mesmo assim&lt;/b&gt;.">Tap <b>Download for Android</b>. If the browser warns that the file could be harmful, tap <b>Download anyway</b>.</li>
+      <li data-es="Abre &lt;b&gt;GeoTells.apk&lt;/b&gt;: desde el aviso de descarga, o desde la app &lt;b&gt;Archivos&lt;/b&gt;, en Descargas." data-pt="Abra o &lt;b&gt;GeoTells.apk&lt;/b&gt;: pela notificação do download, ou pelo app &lt;b&gt;Arquivos&lt;/b&gt;, em Downloads.">Open <b>GeoTells.apk</b>: from the download notification, or from the <b>Files</b> app, in Downloads.</li>
+      <li data-es="Si dice que tu móvil no puede instalar apps desconocidas de esta fuente, pulsa &lt;b&gt;Ajustes&lt;/b&gt;, activa &lt;b&gt;Permitir de esta fuente&lt;/b&gt; y vuelve atrás. Así das permiso al navegador (o a la app Archivos) para instalar apps; luego puedes quitarlo." data-pt="Se aparecer que seu dispositivo não pode instalar apps desconhecidos desta fonte, toque em &lt;b&gt;Configurações&lt;/b&gt;, ative &lt;b&gt;Permitir desta fonte&lt;/b&gt; e volte. Assim você dá permissão ao navegador (ou ao app Arquivos) para instalar apps; depois pode tirá-la.">If it says your phone is not allowed to install unknown apps from this source, tap <b>Settings</b>, turn on <b>Allow from this source</b> and go back. This lets your browser (or the Files app) install apps; you can turn it off afterwards.</li>
+      <li data-es="Si alguna protección de seguridad del móvil bloquea la instalación (algunas marcas incluyen un bloqueador automático), desactívala un momento en &lt;b&gt;Ajustes › Seguridad&lt;/b&gt;, instala GeoTells y vuelve a activarla." data-pt="Se alguma proteção de segurança do dispositivo bloquear a instalação (algumas marcas incluem um bloqueador automático), desative-a por um momento em &lt;b&gt;Configurações › Segurança&lt;/b&gt;, instale o GeoTells e ative-a de novo.">If a security feature of your phone blocks the installation (some brands include an automatic blocker), turn it off for a moment in <b>Settings › Security</b>, install GeoTells and turn it back on.</li>
+      <li data-es="Si &lt;b&gt;Google Play Protect&lt;/b&gt; dice que no conoce la app, pulsa &lt;b&gt;Más detalles&lt;/b&gt; y luego &lt;b&gt;Instalar de todos modos&lt;/b&gt;." data-pt="Se o &lt;b&gt;Google Play Protect&lt;/b&gt; disser que não conhece o app, toque em &lt;b&gt;Mais detalhes&lt;/b&gt; e depois em &lt;b&gt;Instalar mesmo assim&lt;/b&gt;.">If <b>Google Play Protect</b> says it does not know the app, tap <b>More details</b> and then <b>Install anyway</b>.</li>
+      <li data-es="Pulsa &lt;b&gt;Instalar&lt;/b&gt; y luego &lt;b&gt;Abrir&lt;/b&gt;. Para actualizarla más adelante, vuelve a descargarla desde aquí e instálala encima: no pierdes tu progreso." data-pt="Toque em &lt;b&gt;Instalar&lt;/b&gt; e depois em &lt;b&gt;Abrir&lt;/b&gt;. Para atualizar mais tarde, baixe de novo daqui e instale por cima: você não perde seu progresso.">Tap <b>Install</b>, then <b>Open</b>. To update it later, download it again from here and install it over the old one: your progress stays.</li>
+    </ol>
+  </details>
+
+  <details id="other-versions">
+    <summary data-es="Otras versiones" data-pt="Outras versões">Other versions</summary>
+    <p data-es="Para móviles y tabletas antiguos con procesador de 32 bits: si GeoTells dice que no es compatible, o se instala pero se cierra nada más abrirla, esta es la tuya. Se instala igual." data-pt="Para dispositivos e tablets antigos com processador de 32 bits: se o GeoTells disser que não é compatível, ou se instalar mas fechar logo ao abrir, esta é a sua. A instalação é igual.">For older phones and tablets with a 32-bit processor: if GeoTells says it is not compatible, or it installs but closes as soon as you open it, this is the one for you. Install it the same way.</p>
+    <p class="more"><a class="install secondary" href="https://github.com/geotells/geotells.github.io/releases/latest/download/GeoTells-32bit.apk"><span data-es="Descargar versión 32 bits" data-pt="Baixar a versão de 32 bits">Download 32-bit version</span></a></p>
+  </details>
+
+  <details id="geosense">
+    <summary data-es="¿Vienes de GeoSense?" data-pt="Vem do GeoSense?">Coming from GeoSense?</summary>
+    <p class="note" data-es="GeoSense ahora se llama GeoTells. Abre GeoSense y pulsa &lt;b&gt;Pasar mi progreso a GeoTells&lt;/b&gt;: abre GeoTells con tu progreso, o te trae aquí para instalarla antes. También puedes escribir tu código de traspaso (GeoSense › Ajustes › &lt;b&gt;Código de traspaso&lt;/b&gt;) en GeoTells: en su pantalla de bienvenida, en &lt;b&gt;¿Vienes de GeoSense?&lt;/b&gt;, o en sus Ajustes." data-pt="O GeoSense agora se chama GeoTells. Abra o GeoSense e toque em &lt;b&gt;Move my progress to GeoTells&lt;/b&gt;: ele abre o GeoTells com seu progresso, ou traz você aqui para instalá-lo antes. Você também pode digitar seu código de transferência (GeoSense › Settings › &lt;b&gt;Transfer code&lt;/b&gt;) no GeoTells: na tela de boas-vindas, em &lt;b&gt;Vem do GeoSense?&lt;/b&gt;, ou nas Configurações.">GeoSense is now called GeoTells. Open GeoSense and tap <b>Move my progress to GeoTells</b>: it opens GeoTells with your progress, or brings you here to install it first. Or type your transfer code (GeoSense › Settings › <b>Transfer code</b>) in GeoTells: on its welcome screen, under <b>From GeoSense?</b>, or in its Settings.</p>
+  </details>
+
+  <p class="legal" data-es="GeoTells es una app independiente, sin relación con Google. Android es una marca de Google LLC." data-pt="O GeoTells é um app independente, sem relação com o Google. Android é uma marca da Google LLC.">GeoTells is an independent app, not affiliated with Google. Android is a trademark of Google LLC.</p>
+</main>
+<script src="lang.js"></script>
+<script src="store.js"></script>
+</body>
+</html>
