@@ -1648,6 +1648,10 @@ async function loadVersions() {
   $('play-state').textContent = v.play == null ? 'not on the server yet.' : v.play ? 'on.' : 'off.';
   $('play-switch').textContent = v.play ? 'Turn off' : 'Turn on';
   $('play-switch').disabled = v.play == null;
+  reviewOn = v.review;
+  $('review-state').textContent = v.review == null ? 'not on the server yet.' : v.review ? 'on.' : 'off.';
+  $('review-switch').textContent = v.review ? 'Turn off' : 'Turn on';
+  $('review-switch').disabled = v.review == null;
   loadIntegrity();
 }
 
@@ -1662,6 +1666,21 @@ $('play-switch').addEventListener('click', async () => {
   } catch (e) {
     say($('play-error'), e.message);
     $('play-switch').disabled = false;
+  }
+});
+
+// The rating prompt of the Play build (20261230200000_review_switch.sql).
+let reviewOn;
+$('review-switch').addEventListener('click', async () => {
+  say($('review-error'));
+  if (!reviewOn && !confirm('Players of the Google Play app will be asked for a rating. Is GeoTells public there already?')) return;
+  $('review-switch').disabled = true;
+  try {
+    await call('admin_set_review', { p_review: !reviewOn });
+    await loadVersions();
+  } catch (e) {
+    say($('review-error'), e.message);
+    $('review-switch').disabled = false;
   }
 });
 

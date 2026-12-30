@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-30a"></script>
+<script type="module" src="faro.js?v=2026-12-30b"></script>
 </head>
 <body>
 <main>
@@ -326,6 +326,9 @@
           <p class="note"><b>Website installs to Google Play:</b> <span id="play-state"></span> With it on, their notice of a new version opens Google Play (2.18.0 and up; older ones open the website). Turn it on only once GeoTells is public there.</p>
           <p class="error" id="play-error" hidden></p>
           <button type="button" id="play-switch" disabled></button>
+          <p class="note"><b>Ask for a rating:</b> <span id="review-state"></span> With it on, the Google Play app (2.18.0 and up) shows Google's own rating window after a good moment, once every 4 months at most. Google decides whether it comes up. Turn it on only once GeoTells is public there: before that, ratings are private.</p>
+          <p class="error" id="review-error" hidden></p>
+          <button type="button" id="review-switch" disabled></button>
         </div>
         <div class="card"><h3>Versions in use</h3><p class="note">Last 30 days, installs that share usage, of GeoTells.</p><div class="chart" id="c-versions-2"></div></div>
         <div class="card">
