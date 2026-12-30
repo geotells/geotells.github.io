@@ -18,7 +18,7 @@
 <!-- ?v= changes with every change to them: the site lets browsers keep a file
      10 minutes, and a new version must not wait behind the old one. -->
 <link rel="stylesheet" href="faro.css?v=2026-12-09b">
-<script type="module" src="faro.js?v=2026-12-29a"></script>
+<script type="module" src="faro.js?v=2026-12-30a"></script>
 </head>
 <body>
 <main>
@@ -190,6 +190,12 @@
       </div>
 
       <h2>Downloads and versions</h2>
+      <div class="grid" id="site-visits" hidden>
+        <div class="card wide"><h3>Visits to geotells.com by device</h3><p class="note" id="k-visits"></p><div class="chart" id="c-visits"></div></div>
+        <div class="card"><h3>Devices</h3><p class="note">Last 30 days. iPhone and iPad cannot install the app; on a computer it is played on another device.</p><div class="chart" id="c-devices"></div></div>
+        <div class="card"><h3>Where they come from</h3><p class="note">Last 30 days. "web" is the address itself, a search or a site not told apart.</p>
+          <div class="scroll"><table><thead><tr><th>From</th><th class="n">Android</th><th class="n">Apple</th><th class="n">Computer</th></tr></thead><tbody id="t-visits"></tbody></table></div></div>
+      </div>
       <div class="grid">
         <div class="card"><h3>Website downloads <span class="faint" id="k-downloads"></span></h3><p class="note" id="k-downloads-sub">From the websites, while each version was the latest. The current ones are live.</p><div class="chart" id="c-downloads"></div></div>
         <div class="card"><h3>Downloads that became players</h3><p class="note">Installs that first opened with each version (counting their days), for its downloads, since days are counted. Over 100% is installs from a beta or another phone's APK.</p>
@@ -307,7 +313,7 @@
       <div class="grid">
         <div class="card">
           <h3 id="versions-title">Update rule: GeoTells</h3>
-          <p class="note">Versions below <b>recommended</b> are asked every 3 days to update from the app's website. Versions below <b>minimum</b> are blocked until they update. Leave empty for no one.</p>
+          <p class="note">Versions below <b>recommended</b> are asked every 3 days to update, from Google Play or from the website, as they were installed. Versions below <b>minimum</b> are blocked until they update. Leave empty for no one.</p>
           <form id="f-versions" class="stack">
             <label for="recommended">Recommended</label>
             <input id="recommended" placeholder="e.g. 2.1.0" pattern="\d+\.\d+\.\d+">
@@ -317,6 +323,9 @@
             <p class="error" id="versions-error" hidden></p>
             <button class="primary" type="submit">Save</button>
           </form>
+          <p class="note"><b>Website installs to Google Play:</b> <span id="play-state"></span> With it on, their notice of a new version opens Google Play (2.18.0 and up; older ones open the website). Turn it on only once GeoTells is public there.</p>
+          <p class="error" id="play-error" hidden></p>
+          <button type="button" id="play-switch" disabled></button>
         </div>
         <div class="card"><h3>Versions in use</h3><p class="note">Last 30 days, installs that share usage, of GeoTells.</p><div class="chart" id="c-versions-2"></div></div>
         <div class="card">

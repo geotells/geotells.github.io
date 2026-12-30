@@ -876,6 +876,52 @@ async function loadStats() {
   const [stats, releases] = await Promise.all([call('admin_stats'), fetchReleases()]);
   lastStats = [stats, releases];
   drawStats(stats, releases);
+  await loadVisits();
+}
+
+// Visits to geotells.com by device (20261230190100_site_visits.sql): counts
+// only, noted by the site's store.js. Left out until the server has them.
+const deviceKind = { android: 'android', iphone: 'apple', ipad: 'apple', windows: 'computer', mac: 'computer', linux: 'computer', other: 'other' };
+const deviceName = { android: 'Android', iphone: 'iPhone', ipad: 'iPad', windows: 'Windows', mac: 'Mac', linux: 'Linux', other: 'Other' };
+const kindColor = { android: 'var(--ok)', apple: 'var(--gold)', computer: 'var(--blue)', other: 'var(--faint)' };
+
+async function loadVisits() {
+  let v;
+  try {
+    v = await call('admin_site_visits');
+  } catch {
+    $('site-visits').hidden = true;
+    return;
+  }
+  // Shown first: the charts take their width from their box.
+  $('site-visits').hidden = false;
+  drawVisits(v);
+}
+
+function drawVisits(v) {
+  const kinds = Object.keys(kindColor);
+  const sums = (rows) => {
+    const s = Object.fromEntries(kinds.map((k) => [k, 0]));
+    for (const r of rows) s[deviceKind[r.device]] += r.visits;
+    return s;
+  };
+  // Every day of the last 30, those with no visit too, from the first counted.
+  const days = [];
+  const today = new Date().toISOString().slice(0, 10);
+  for (let i = 29; i >= 0; i--) {
+    const day = new Date(Date.parse(today) - i * 864e5).toISOString().slice(0, 10);
+    if (v.since && day >= v.since) days.push({ day, ...sums(v.daily.filter((d) => d.day === day)) });
+  }
+  const month = sums(v.daily);
+  const all = kinds.reduce((n, k) => n + month[k], 0);
+  $('k-visits').textContent = `Last 30 days, today still going: ${num.format(all)} visits. Android ${share(month.android, all)} (green), Apple ${share(month.apple, all)} (gold), computer ${share(month.computer, all)} (blue). Somebody who comes twice counts twice; reloading does not.`;
+  columns($('c-visits'), days, (d) => shortDay(d.day), kinds.map((k) => ({ key: k, color: () => kindColor[k] })), { dim: (d) => d.day === today });
+  const devices = Object.keys(deviceName).map((device) => ({ device, visits: v.daily.filter((d) => d.device === device).reduce((n, d) => n + d.visits, 0) }))
+    .filter((d) => d.visits).sort((a, b) => b.visits - a.visits);
+  bars($('c-devices'), devices, (d) => deviceName[d.device], (d) => d.visits, (d) => kindColor[deviceKind[d.device]], (d) => `${num.format(d.visits)} · ${share(d.visits, all)}`);
+  const sources = [...new Set(v.sources.map((r) => r.source))].map((source) => ({ source, ...sums(v.sources.filter((r) => r.source === source)) }))
+    .sort((a, b) => kinds.reduce((n, k) => n + b[k] - a[k], 0));
+  tableRows($('t-visits'), sources.map((r) => [[r.source], [num.format(r.android), 'n'], [num.format(r.apple), 'n'], [num.format(r.computer), 'n']]), 'No visits yet.', 4);
 }
 
 // ---- Progress --------------------------------------------------------
@@ -1587,7 +1633,8 @@ $('f-scene-budget').addEventListener('submit', async (ev) => {
 
 // ---- Versions --------------------------------------------------------
 
-// GeoTells's rule: players are told to update from geotells.com.
+// GeoTells's rule: who is told to update, and whether the website's installs are
+// sent to Google Play (20261230190000_play_move.sql).
 const versionApp = 'geotells';
 
 async function loadVersions() {
@@ -1596,8 +1643,27 @@ async function loadVersions() {
   $('minimum').value = v.minimum || '';
   $('versions-updated').textContent = `Last changed ${new Date(v.updated_at).toLocaleString('en', { dateStyle: 'medium', timeStyle: 'short' })}.`;
   bars($('c-versions-2'), v.versions, (r) => r.version, (r) => r.installs, versionColor);
+  // Without the migration there is no switch.
+  playOn = v.play;
+  $('play-state').textContent = v.play == null ? 'not on the server yet.' : v.play ? 'on.' : 'off.';
+  $('play-switch').textContent = v.play ? 'Turn off' : 'Turn on';
+  $('play-switch').disabled = v.play == null;
   loadIntegrity();
 }
+
+let playOn;
+$('play-switch').addEventListener('click', async () => {
+  say($('play-error'));
+  if (!playOn && !confirm('Website installs will be sent to Google Play when there is a new version. Is GeoTells public there already?')) return;
+  $('play-switch').disabled = true;
+  try {
+    await call('admin_set_play', { p_play: !playOn });
+    await loadVersions();
+  } catch (e) {
+    say($('play-error'), e.message);
+    $('play-switch').disabled = false;
+  }
+});
 
 // Play Integrity, only noted (supabase/functions/integrity-check).
 const integrityColor = (r) => ({ 'Play, genuine phone': 'var(--ok)', 'Signed by someone else': 'var(--bad)', 'Not from Play (APK)': 'var(--blue)' })[r.outcome] || 'var(--faint)';
