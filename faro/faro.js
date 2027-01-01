@@ -532,6 +532,7 @@ async function loadScenes() {
   $('scene-count').textContent = num.format(open);
   drawScenes(data.scenes);
   drawSceneCheck(await call('admin_scene_check').catch(() => undefined));
+  drawWhereCheck(await call('admin_where_am_i_check').catch(() => undefined));
 }
 
 // The last weekly check of the app's scenes: the ones Google took away stay
@@ -566,6 +567,37 @@ function drawSceneCheck(check) {
     li.append(what, since);
     return li;
   }));
+}
+
+// The last check of Where Am I?'s coming Saturdays, made by Supabase on
+// Thursday and Friday. Always in sight, and in red with the tab's badge when
+// somebody has to look.
+function drawWhereCheck(check) {
+  if (check === undefined) return;
+  const did = check?.did ?? {};
+  const list = (numbers) => numbers.map((n) => `#${n}`).join(', ');
+  const stale = !check || Date.now() - new Date(check.checked_at) > 8 * 86400e3;
+  const open = did.open ?? [], stuck = did.stuck ?? [], moved = did.moved ?? [], retired = did.retired ?? [];
+  const bad = stale || check.error || open.length || stuck.length;
+  $('where-check').hidden = false;
+  $('where-check').classList.toggle('gone', !!bad);
+  $('where-check-title').textContent = !check || stale ? 'Where Am I? No check of its scenes lately'
+    : check.error ? 'Where Am I? The check could not be done'
+    : open.length ? `Where Am I? ${list(open)} is open and has lost a scene`
+    : stuck.length ? `Where Am I? No place left for ${list(stuck)}`
+    : check.gone.length ? 'Where Am I? Scenes gone, already sorted out' : 'Where Am I? All its scenes are there';
+  $('where-check-note').textContent = !check ? 'No check has reached Faro yet (check-where-am-i, Thursday and Friday).' : [
+    `Checked ${when(check.checked_at)}, ${num.format(check.asked)} scenes asked.`,
+    check.error && `${check.error}. Nothing was changed.`,
+    check.gone.length && !check.error && `Gone: ${check.gone.join(', ')}.`,
+    retired.length && `Retired: ${retired.join(', ')}.`,
+    moved.length && `New place: ${moved.map((m) => `#${m.number} ${m.from} → ${m.to}`).join(', ')}.`,
+  ].filter(Boolean).join(' ');
+  if (bad && $('scene-gone').hidden) {
+    $('scene-gone').hidden = false;
+    $('scene-gone').textContent = '!';
+    $('scene-gone').title = 'Look at the check of Where Am I?';
+  }
 }
 
 $('batch').addEventListener('change', () => { sceneBatch = $('batch').value; reload(loadScenes); });
